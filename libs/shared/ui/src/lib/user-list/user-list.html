@@ -1,0 +1,37 @@
+<section class="user">
+  <h2>{{ heading() }}</h2>
+
+  <form class="user__form" (submit)="submit(); $event.preventDefault()">
+    <input
+      [formField]="userForm.name"
+      class="user__input"
+      placeholder="Name"
+      aria-label="User name"
+    />
+    <input
+      [formField]="userForm.email"
+      class="user__input"
+      type="email"
+      placeholder="Email"
+      aria-label="User email"
+    />
+    <button [disabled]="!userForm().valid()" class="user__add" type="submit">
+      Add
+    </button>
+  </form>
+
+  @if (loading()) {
+  <p class="user__muted">Loading…</p>
+  } @else if (users().length === 0) {
+  <p class="user__muted">No users yet — add one above.</p>
+  } @else {
+  <ul class="user__list">
+    @for (user of users(); track user.id) {
+    <li class="user__item">
+      <span class="user__name">{{ user.name }}</span>
+      <span class="user__email">{{ user.email }}</span>
+    </li>
+    }
+  </ul>
+  }
+</section>

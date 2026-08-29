@@ -4,12 +4,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ApiV1Service, TodoItem } from '@angular-dotnet/data-access';
-import { TodoList } from '@angular-dotnet/ui';
+import { ApiV1Service, User } from '@angular-dotnet/data-access';
+import { UserList } from '@angular-dotnet/ui';
 
 @Component({
   selector: 'app-root',
-  imports: [TodoList],
+  imports: [UserList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -17,7 +17,7 @@ import { TodoList } from '@angular-dotnet/ui';
 export class App {
   private readonly api = inject(ApiV1Service);
 
-  protected readonly todos = signal<TodoItem[]>([]);
+  protected readonly users = signal<User[]>([]);
   protected readonly loading = signal(true);
 
   constructor() {
@@ -26,16 +26,16 @@ export class App {
 
   protected reload(): void {
     this.loading.set(true);
-    this.api.getTodos().subscribe({
-      next: (todos) => {
-        this.todos.set(todos);
+    this.api.getUsers().subscribe({
+      next: (users) => {
+        this.users.set(users);
         this.loading.set(false);
       },
       error: () => this.loading.set(false),
     });
   }
 
-  protected addTodo(title: string): void {
-    this.api.createTodo({ title }).subscribe(() => this.reload());
+  protected addUser(user: { name: string; email: string }): void {
+    this.api.createUser(user).subscribe(() => this.reload());
   }
 }

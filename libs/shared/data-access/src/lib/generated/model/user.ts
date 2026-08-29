@@ -3,10 +3,10 @@
  * Run `nx run data-access:generate-api` to regenerate.
  */
 
-export interface TodoItem {
+export interface User {
   /** @pattern ^-?(?:0|[1-9]\d*)$ */
   id?: number | string;
-  title: string;
-  isDone?: boolean;
+  name: string;
+  email: string;
   createdAt?: string;
 }

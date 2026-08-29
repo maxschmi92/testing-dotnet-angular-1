@@ -13,7 +13,7 @@ import { Injectable, inject } from '@angular/core';
 
 import { Observable } from 'rxjs';
 
-import type { CreateTodoRequest, TodoItem } from './model';
+import type { CreateUserRequest, User } from './model';
 
 interface HttpClientOptions {
   readonly headers?: HttpHeaders | Record<string, string | string[]>;
@@ -58,105 +58,103 @@ type HttpClientObserveOptions = HttpClientOptions & {
 @Injectable({ providedIn: 'root' })
 export class ApiV1Service {
   private readonly http = inject(HttpClient);
-  getTodos<TData = TodoItem[]>(
-    options?: HttpClientBodyOptions,
-  ): Observable<TData>;
-  getTodos<TData = TodoItem[]>(
+  getUsers<TData = User[]>(options?: HttpClientBodyOptions): Observable<TData>;
+  getUsers<TData = User[]>(
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  getTodos<TData = TodoItem[]>(
+  getUsers<TData = User[]>(
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  getTodos<TData = TodoItem[]>(
+  getUsers<TData = User[]>(
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.get<TData>(`/api/todos`, {
+      return this.http.get<TData>(`/api/users`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<TData>(`/api/todos`, {
+      return this.http.get<TData>(`/api/users`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.get<TData>(`/api/todos`, {
+    return this.http.get<TData>(`/api/users`, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });
   }
 
-  createTodo<TData = void>(
-    createTodoRequest: CreateTodoRequest,
+  createUser<TData = void>(
+    createUserRequest: CreateUserRequest,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  createTodo<TData = void>(
-    createTodoRequest: CreateTodoRequest,
+  createUser<TData = void>(
+    createUserRequest: CreateUserRequest,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  createTodo<TData = void>(
-    createTodoRequest: CreateTodoRequest,
+  createUser<TData = void>(
+    createUserRequest: CreateUserRequest,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  createTodo<TData = void>(
-    createTodoRequest: CreateTodoRequest,
+  createUser<TData = void>(
+    createUserRequest: CreateUserRequest,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<TData>(`/api/todos`, createTodoRequest, {
+      return this.http.post<TData>(`/api/users`, createUserRequest, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(`/api/todos`, createTodoRequest, {
+      return this.http.post<TData>(`/api/users`, createUserRequest, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.post<TData>(`/api/todos`, createTodoRequest, {
+    return this.http.post<TData>(`/api/users`, createUserRequest, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });
   }
 
-  getTodoById<TData = void>(
+  getUserById<TData = void>(
     id: number,
     options?: HttpClientBodyOptions,
   ): Observable<TData>;
-  getTodoById<TData = void>(
+  getUserById<TData = void>(
     id: number,
     options?: HttpClientEventOptions,
   ): Observable<HttpEvent<TData>>;
-  getTodoById<TData = void>(
+  getUserById<TData = void>(
     id: number,
     options?: HttpClientResponseOptions,
   ): Observable<AngularHttpResponse<TData>>;
-  getTodoById<TData = void>(
+  getUserById<TData = void>(
     id: number,
     options?: HttpClientObserveOptions,
   ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.get<TData>(`/api/todos/${id}`, {
+      return this.http.get<TData>(`/api/users/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       });
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<TData>(`/api/todos/${id}`, {
+      return this.http.get<TData>(`/api/users/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       });
     }
 
-    return this.http.get<TData>(`/api/todos/${id}`, {
+    return this.http.get<TData>(`/api/users/${id}`, {
       ...(options as Omit<NonNullable<typeof options>, 'observe'>),
       observe: 'body',
     });

@@ -17,11 +17,11 @@ describe('App', () => {
     httpMock = TestBed.inject(HttpTestingController);
   });
 
-  it('renders the client heading and loads todos on init', async () => {
+  it('renders the client heading and loads users on init', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    httpMock.expectOne('/api/todos').flush([]);
+    httpMock.expectOne('/api/users').flush([]);
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;

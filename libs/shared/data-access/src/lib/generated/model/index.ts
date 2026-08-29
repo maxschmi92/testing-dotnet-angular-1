@@ -3,5 +3,5 @@
  * Run `nx run data-access:generate-api` to regenerate.
  */
 
-export * from './createTodoRequest';
-export * from './todoItem';
+export * from './createUserRequest';
+export * from './user';
