@@ -55,7 +55,7 @@ if (
 }
 
 app.MapHealthChecks("/health");
-app.MapTodoEndpoints();
+app.MapUserEndpoints();
 
 app.Run();
 

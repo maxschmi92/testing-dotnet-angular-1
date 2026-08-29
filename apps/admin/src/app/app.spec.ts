@@ -17,12 +17,12 @@ describe('App', () => {
     httpMock = TestBed.inject(HttpTestingController);
   });
 
-  it('renders the admin heading and loads todos on init', async () => {
+  it('renders the admin heading and loads users on init', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    // The container fetches todos on construction.
-    httpMock.expectOne('/api/todos').flush([]);
+    // The container fetches users on construction.
+    httpMock.expectOne('/api/users').flush([]);
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;

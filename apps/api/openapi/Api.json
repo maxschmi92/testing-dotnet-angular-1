@@ -5,10 +5,10 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/todos": {
+    "/api/users": {
       "get": {
-        "tags": ["Todos"],
-        "operationId": "GetTodos",
+        "tags": ["Users"],
+        "operationId": "GetUsers",
         "responses": {
           "200": {
             "description": "OK",
@@ -17,7 +17,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/TodoItem"
+                    "$ref": "#/components/schemas/User"
                   }
                 }
               }
@@ -26,13 +26,13 @@
         }
       },
       "post": {
-        "tags": ["Todos"],
-        "operationId": "CreateTodo",
+        "tags": ["Users"],
+        "operationId": "CreateUser",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTodoRequest"
+                "$ref": "#/components/schemas/CreateUserRequest"
               }
             }
           },
@@ -45,10 +45,10 @@
         }
       }
     },
-    "/api/todos/{id}": {
+    "/api/users/{id}": {
       "get": {
-        "tags": ["Todos"],
-        "operationId": "GetTodoById",
+        "tags": ["Users"],
+        "operationId": "GetUserById",
         "parameters": [
           {
             "name": "id",
@@ -71,17 +71,20 @@
   },
   "components": {
     "schemas": {
-      "CreateTodoRequest": {
-        "required": ["title"],
+      "CreateUserRequest": {
+        "required": ["name", "email"],
         "type": "object",
         "properties": {
-          "title": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
             "type": "string"
           }
         }
       },
-      "TodoItem": {
-        "required": ["title"],
+      "User": {
+        "required": ["name", "email"],
         "type": "object",
         "properties": {
           "id": {
@@ -89,11 +92,11 @@
             "type": ["integer", "string"],
             "format": "int32"
           },
-          "title": {
+          "name": {
             "type": "string"
           },
-          "isDone": {
-            "type": "boolean"
+          "email": {
+            "type": "string"
           },
           "createdAt": {
             "type": "string",
@@ -105,7 +108,7 @@
   },
   "tags": [
     {
-      "name": "Todos"
+      "name": "Users"
     }
   ]
 }

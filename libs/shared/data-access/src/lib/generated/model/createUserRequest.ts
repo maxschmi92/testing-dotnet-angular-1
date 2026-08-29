@@ -3,6 +3,7 @@
  * Run `nx run data-access:generate-api` to regenerate.
  */
 
-export interface CreateTodoRequest {
-  title: string;
+export interface CreateUserRequest {
+  name: string;
+  email: string;
 }

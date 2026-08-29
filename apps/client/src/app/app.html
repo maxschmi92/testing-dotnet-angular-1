@@ -4,10 +4,10 @@
     <p>Angular client · consuming the .NET API through the generated client</p>
   </header>
 
-  <lib-todo-list
-    heading="Client todos"
-    [todos]="todos()"
+  <lib-user-list
+    heading="Client users"
+    [users]="users()"
     [loading]="loading()"
-    (add)="addTodo($event)"
+    (add)="addUser($event)"
   />
 </main>

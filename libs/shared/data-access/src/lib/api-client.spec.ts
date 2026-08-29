@@ -24,18 +24,23 @@ describe('ApiV1Service (generated client)', () => {
 
   afterEach(() => http.verify());
 
-  it('getTodos issues GET /api/todos', () => {
-    service.getTodos().subscribe();
-    const req = http.expectOne('/api/todos');
+  it('getUsers issues GET /api/users', () => {
+    service.getUsers().subscribe();
+    const req = http.expectOne('/api/users');
     expect(req.request.method).toBe('GET');
     req.flush([]);
   });
 
-  it('createTodo issues POST /api/todos with the payload', () => {
-    service.createTodo({ title: 'write tests' }).subscribe();
-    const req = http.expectOne('/api/todos');
+  it('createUser issues POST /api/users with the payload', () => {
+    service
+      .createUser({ name: 'Ada Lovelace', email: 'ada@example.com' })
+      .subscribe();
+    const req = http.expectOne('/api/users');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ title: 'write tests' });
+    expect(req.request.body).toEqual({
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+    });
     req.flush({});
   });
 });

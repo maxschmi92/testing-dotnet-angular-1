@@ -4,10 +4,10 @@
     <p>Angular admin · consuming the .NET API through the generated client</p>
   </header>
 
-  <lib-todo-list
-    heading="Admin todos"
-    [todos]="todos()"
+  <lib-user-list
+    heading="Admin users"
+    [users]="users()"
     [loading]="loading()"
-    (add)="addTodo($event)"
+    (add)="addUser($event)"
   />
 </main>
